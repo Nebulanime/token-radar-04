@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Radar v4 — 213 pre-token protocols, OLS power-law line, LOO-residual prediction intervals, base-rate token odds, costed farm verdicts · snapshot 2026-11-14</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <div class="brand"><span class="pulse" aria-hidden="true"></span><div><strong>Night Radar</strong><span>Token launch radar &middot; v4 &middot; OLS power-law line, LOO-residual intervals, base-rate token odds, costed farm verdicts</span></div></div>
+    <div class="mast-note" id="mast-note">Sealed snapshot &middot; DefiLlama protocol index</div>
+  </div>
+</header>
+<main id="app" aria-busy="true">
+  <section class="hero">
+    <div>
+      <h1>Every pre-token protocol, ranked by what its token would be worth — after the odds it ever launches.</h1>
+      <p class="lede">The watchlist is the floor: protocols with at least $50M of TVL and no token on record. The night radar adds every clean pre-token protocol below that floor. Implied value is value-if-launches times the base-rate odds of launching, with ranges from leave-one-out prediction intervals — not a price, not investment advice.</p>
+    </div>
+    <dl class="kpis" id="kpis"></dl>
+  </section>
+  <section class="panel evidence" id="evidence" aria-label="Validation evidence"></section>
+  <section class="panel account" id="account" aria-label="Accounting of all 758 snapshot protocols"></section>
+  <section class="panel scenario" aria-label="Farm scenario">
+    <h2>Farm scenario — move the sliders, the verdicts move</h2>
+    <p class="sc-note">Expected drop = implied value &times; drop share &times; deposit scale. Net = expected drop &minus; gas. Net/hour divides by active work hours over the horizon. The deposit is capital, returned on exit — not a cost. Defaults: 0.02% drop share, 100% deposit, 12 weeks.</p>
+    <div class="sliders">
+      <label>Drop share <output id="o-drop">0.02%</output><input id="s-drop" type="range" min="0.005" max="0.1" step="0.005" value="0.02"></label>
+      <label>Deposit scale <output id="o-dep">100%</output><input id="s-dep" type="range" min="50" max="200" step="10" value="100"></label>
+      <label>Horizon <output id="o-hor">12 weeks</output><input id="s-hor" type="range" min="4" max="26" step="1" value="12"></label>
+    </div>
+    <p class="sc-count" id="sc-count"></p>
+  </section>
+  <section class="controls" aria-label="Filter the board">
+    <label class="fld">Search<input id="q" type="search" placeholder="Name, slug, chain&hellip;" autocomplete="off"></label>
+    <label class="fld">Category<select id="cat"><option value="all">All categories</option></select></label>
+    <label class="fld">Chain<select id="chain"><option value="all">All chains</option></select></label>
+    <label class="fld">Verdict<select id="verdict"><option value="all">All verdicts</option><option value="FARM">FARM</option><option value="WATCH">WATCH</option><option value="SKIP">SKIP</option></select></label>
+    <div class="fld"><span class="fld-lab">Scope</span><div class="seg" id="scope" role="group" aria-label="Scope">
+      <button type="button" data-scope="all" aria-pressed="true">All</button>
+      <button type="button" data-scope="watchlist" aria-pressed="false">Watchlist</button>
+      <button type="button" data-scope="early" aria-pressed="false">Early</button>
+    </div></div>
+    <div class="fld"><span class="fld-lab">Export</span><div class="seg">
+      <button type="button" id="exp-csv">CSV</button>
+      <button type="button" id="exp-json">JSON</button>
+    </div></div>
+    <p class="count" id="count"></p>
+  </section>
+  <section class="panel"><div class="tbl-wrap"><table id="board">
+    <caption>Pre-token protocols, strongest implied value first. Implied = value-if-launches &times; token odds. Select a row for its model, peers and farm plan.</caption>
+    <thead><tr>
+      <th scope="col"><button type="button" data-sort="implied">Rank</button></th>
+      <th scope="col"><button type="button" data-sort="name">Protocol</button></th>
+      <th scope="col"><button type="button" data-sort="odds">Odds</button></th>
+      <th scope="col"><button type="button" data-sort="implied">Implied value</button></th>
+      <th scope="col"><button type="button" data-sort="tvl">TVL</button></th>
+      <th scope="col"><button type="button" data-sort="chg">7d</button></th>
+      <th scope="col"><button type="button" data-sort="neth">Net / h</button></th>
+      <th scope="col">Verdict</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div></section>
+  <section class="duo">
+    <div class="panel model" id="model-box"></div>
+    <div class="panel" id="mult-box"></div>
+  </section>
+  <footer class="foot" id="foot"></footer>
+</main>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="d-title"></aside>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
